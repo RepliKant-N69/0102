@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Ejemplo: suma de textos a enteros</title>
+    <style>
+        body { font-family: system-ui, Arial; padding: 1rem; }
+        label, input { display: block; margin: .25rem 0; }
+        .error { color: #c00; }
+    </style>
+</head>
+<body>
+    <h1>Suma de dos números (leídos como texto)</h1>
+
+    <label>
+        Número A (texto):
+        <input id="a" type="text" placeholder="ej. 12" />
+    </label>
+
+    <label>
+        Número B (texto):
+        <input id="b" type="text" placeholder="ej. 7" />
+    </label>
+
+    <button id="btn">Sumar</button>
+
+    <p>Resultado: <strong id="resultado">—</strong></p>
+    <p class="error" id="error" aria-live="polite"></p>
+
+    <script>
+        /**
+         * Convierte los argumentos a Number(), valida NaN y devuelve la suma como entero.
+         * Si alguno no es un número válido lanza TypeError.
+         * Los valores devueltos son del tipo number (enteros), nunca strings.
+         */
+        function suma(a, b) {
+            // convertir con Number()
+            const na = Number(a);
+            const nb = Number(b);
+
+            // validar NaN
+            if (Number.isNaN(na) || Number.isNaN(nb)) {
+                throw new TypeError('Uno o ambos argumentos no son números válidos');
+            }
+
+            // forzar enteros (truncar decimales), resultado sigue siendo number
+            const ia = Math.trunc(na);
+            const ib = Math.trunc(nb);
+
+            return ia + ib; // number (entero)
+        }
+
+        // Manejo mínimo de la interfaz
+        document.getElementById('btn').addEventListener('click', () => {
+            const a = document.getElementById('a').value;
+            const b = document.getElementById('b').value;
+            const out = document.getElementById('resultado');
+            const err = document.getElementById('error');
+            err.textContent = '';
+            try {
+                const r = suma(a, b);
+                out.textContent = String(r); // mostrar como texto, pero el valor r es number
+            } catch (e) {
+                out.textContent = '—';
+                err.textContent = e.message || 'Entrada no válida';
+            }
+        });
+    </script>
+</body>
+</html>

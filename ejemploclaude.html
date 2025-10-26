@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suma de números</title>
+</head>
+<body>
+    <h1>Suma de números</h1>
+    <script>
+        function suma(a, b) {
+            // Convertir los parámetros a números
+            let num1 = Number(a);
+            let num2 = Number(b);
+            
+            // Validar si son números válidos
+            if (isNaN(num1) || isNaN(num2)) {
+                return "Error: Los valores proporcionados no son números válidos";
+            }
+            
+            // Convertir a enteros usando parseInt
+            num1 = parseInt(num1);
+            num2 = parseInt(num2);
+            
+            // Realizar la suma
+            return num1 + num2;
+        }
+
+        // Ejemplos de uso
+        console.log("Ejemplo 1:", suma("5", "3"));     // Devuelve: 8
+        console.log("Ejemplo 2:", suma("2.8", "3.2")); // Devuelve: 5
+        console.log("Ejemplo 3:", suma("abc", "3"));   // Devuelve: Error
+        console.log("Ejemplo 4:", suma("10", "-5"));   // Devuelve: 5
+    </script>
+</body>
+</html>
